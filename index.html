@@ -1,16 +1,4 @@
-I see exactly what is happening. The black bar on the right is the browser's **native PDF viewer scrollbar**. Browsers (like Chrome) have built-in PDF viewers that are very stubborn and hard to style with CSS. Also, the modal has a lot of empty white space because the PDF is not stretching to fill the container properly.
 
-To fix this completely, we need to do two things:
-1. Add specific URL parameters to the PDF link to tell the browser to **hide its native toolbar and scrollbar**.
-2. Use Flexbox on the modal body to force the iframe to fill the exact remaining height of the modal.
-
-Here is the complete, updated code. You can copy and paste this entirely.
-
-**What changed:**
-*   **Line 743:** Changed the `iframe` `src` to `SawairaMumtaz-Resume.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH`. This hides the ugly black scrollbar and zooms the PDF to fit the width.
-*   **Line 742:** Updated the `modal-body` inline style to `padding:0; flex:1; display:flex; overflow:hidden;`. This forces the PDF viewer to fill the entire white space of the modal.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
