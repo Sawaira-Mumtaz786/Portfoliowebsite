@@ -1,3 +1,16 @@
+/* Assuming your iframe has a class like .pdf-viewer */
+
+.pdf-viewer::-webkit-scrollbar {
+    width: 8px;
+}
+.pdf-viewer::-webkit-scrollbar-thumb {
+    background-color: #a855f7; /* Match your purple theme */
+    border-radius: 10px;
+}
+.pdf-viewer::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+
 /* --- Global Reset & Variables --- */
 :root {
     --bg-color: #F9F9F9;         /* Soft off-white background */
