@@ -830,7 +830,6 @@ section { padding: 92px 0; position: relative; }
   font-family: var(--font-body);
 }
 
-/* Floating Launcher Button */
 .chat-toggle-wrap {
   position: relative;
   display: flex;
@@ -917,7 +916,6 @@ section { padding: 92px 0; position: relative; }
 }
 .chat-widget.active .chat-unread-dot { display: none; }
 
-/* Chat Window Container */
 .chat-window {
   position: absolute;
   bottom: 78px;
@@ -945,7 +943,6 @@ section { padding: 92px 0; position: relative; }
   transform: translateY(0) scale(1);
 }
 
-/* Chat Header */
 .chat-header {
   background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 52%, #db2777 100%);
   color: #fff;
@@ -1041,7 +1038,6 @@ section { padding: 92px 0; position: relative; }
   transform: scale(1.05);
 }
 
-/* Messages Area */
 .chat-messages {
   flex: 1;
   padding: 18px 16px 12px;
@@ -1122,7 +1118,6 @@ section { padding: 92px 0; position: relative; }
 }
 .msg.user .msg-time { color: rgba(255,255,255,0.75); text-align: right; }
 
-/* Inline Action Pills inside Bot Messages */
 .msg-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1150,7 +1145,6 @@ section { padding: 92px 0; position: relative; }
   border-color: var(--accent);
 }
 
-/* Starter Prompt Cards */
 .chat-starters {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1192,7 +1186,6 @@ section { padding: 92px 0; position: relative; }
   box-shadow: 0 6px 14px rgba(124, 58, 237, 0.12);
 }
 
-/* Typing Indicator */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -1225,7 +1218,6 @@ section { padding: 92px 0; position: relative; }
   40% { transform: scale(1); opacity: 1; }
 }
 
-/* Chat Input Bar */
 .chat-input-wrap {
   padding: 12px 14px 14px;
   background: #ffffff;
@@ -1334,7 +1326,6 @@ section { padding: 92px 0; position: relative; }
   .cursor-glow, .cursor-dot { display: none; }
 }
 
-/* ==================== PRINT / EXECUTIVE PDF MODE ==================== */
 @media print {
   body { background: #fff !important; color: #000 !important; cursor: auto !important; }
   .hire-ribbon, .site-header, .skills-marquee, .github-section, .view-all-cta,
@@ -1408,7 +1399,7 @@ section { padding: 92px 0; position: relative; }
       <div class="hero-buttons">
         <a href="#projects" class="btn btn-primary magnetic"><i class="fas fa-cubes"></i> Engineering Case Studies</a>
         <button class="btn btn-outline magnetic" id="viewResumeBtn"><i class="fas fa-file-pdf"></i> Resume</button>
-        <a href="Sawaira-SAE-CV.pdf" download class="btn btn-resume magnetic"><i class="fas fa-download"></i> Download PDF</a>
+        <a href="Sawaira%20Mumtaz%20resume%20.pdf" download class="btn btn-resume magnetic"><i class="fas fa-download"></i> Download PDF</a>
       </div>
       <div class="hero-social">
         <a href="https://github.com/Sawaira-Mumtaz786" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -1979,12 +1970,12 @@ section { padding: 92px 0; position: relative; }
     <div class="modal-header">
       <h3><i class="fas fa-file-pdf" style="color:var(--accent-pink); margin-right:8px;"></i> Resume Preview</h3>
       <div style="display:flex;align-items:center;gap:16px;">
-        <a href="Sawaira-SAE-CV.pdf" target="_blank" rel="noopener noreferrer" style="font-size:.82rem;font-weight:700;color:var(--accent);">Open in new tab</a>
+        <a href="Sawaira%20Mumtaz%20resume%20.pdf" target="_blank" rel="noopener noreferrer" style="font-size:.82rem;font-weight:700;color:var(--accent);">Open in new tab</a>
         <button class="modal-close" id="closeResumeBtn" aria-label="Close resume"><i class="fas fa-times"></i></button>
       </div>
     </div>
     <div class="modal-body" style="padding:0; flex:1; display:flex; overflow:hidden;">
-      <iframe src="Sawaira-SAE-CV.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Resume PDF" style="width:100%; height:100%; border:none;"></iframe>
+      <iframe src="Sawaira%20Mumtaz%20resume%20.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Resume PDF" style="width:100%; height:100%; border:none;"></iframe>
     </div>
   </div>
 </div>
@@ -2312,7 +2303,6 @@ function appendBotMessage(html, withAvatar = true) {
   chatMessages.appendChild(row);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 
-  // Bind inline action buttons
   bubble.querySelectorAll('[data-scroll]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = document.querySelector(btn.getAttribute('data-scroll'));
@@ -2437,7 +2427,7 @@ function buildBotResponse(query) {
       You can preview the interactive PDF modal or download the file directly.
       <div class="msg-actions">
         <button type="button" class="msg-action-btn" data-action="resume"><i class="fas fa-file-pdf"></i> Preview Resume</button>
-        <a class="msg-action-btn" href="Sawaira-SAE-CV.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+        <a class="msg-action-btn" href="Sawaira%20Mumtaz%20resume%20.pdf" download><i class="fas fa-download"></i> Download PDF</a>
       </div>
       <span class="msg-time">${getCurrentTime()}</span>
     `;
@@ -2462,7 +2452,6 @@ function handleUserMessage(text) {
   chatInput.value = '';
   if (chatStarters) chatStarters.style.display = 'none';
 
-  // Typing indicator
   const typingRow = document.createElement('div');
   typingRow.className = 'msg-row bot';
   typingRow.innerHTML = `
@@ -2503,8 +2492,8 @@ chatReset.addEventListener('click', () => {
   chatInput.focus();
 });
 
-// Initialize chatbot with welcome card
 renderWelcome();
 </script>
 </body>
 </html>
+
